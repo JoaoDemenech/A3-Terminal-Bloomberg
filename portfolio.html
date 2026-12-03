@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Portfólio | BL Terminal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app-shell"></div>
+    <main class="container-fluid main">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">PAPER TRADING / SIMULATION</p>
+                <h1>HOME BROKER & PORTFÓLIO</h1>
+                <div class="muted">Ordens fictícias — nenhuma operação real.</div>
+            </div><button class="btn btn-terminal" data-bs-toggle="modal" data-bs-target="#depositModal">+ DEPOSITAR
+                FUNDOS</button>
+        </div>
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <section class="panel">
+                    <h2 class="panel-title">BOLETA DE ORDENS</h2>
+                    <form id="tradeForm"><label class="form-label">ATIVO</label><input id="tradeSymbol"
+                            class="form-control mb-3" required placeholder="PETR4, VALE3, AAPL"><label
+                            class="form-label">OPERAÇÃO</label><select id="tradeSide" class="form-select mb-3">
+                            <option value="BUY">BUY / COMPRAR</option>
+                            <option value="SELL">SELL / VENDER</option>
+                        </select><label class="form-label">QUANTIDADE</label><input id="tradeQty" type="number" min="1"
+                            step="1" value="1" class="form-control mb-3" required><button
+                            class="btn btn-terminal w-100">ENVIAR ORDEM SIMULADA</button>
+                        <div id="tradeMessage" class="mt-3"></div>
+                    </form>
+                </section>
+                <section class="panel mt-3">
+                    <h2 class="panel-title">CONTA</h2>
+                    <div class="small-stat">CAIXA DISPONÍVEL</div>
+                    <div id="cashBalance" class="value positive">—</div><button id="resetAccount"
+                        class="btn btn-outline-terminal mt-3">RESETAR CONTA</button>
+                </section>
+            </div>
+            <div class="col-lg-8">
+                <section class="panel mb-3">
+                    <h2 class="panel-title">CARTEIRA ATUAL</h2>
+                    <div class="table-responsive">
+                        <table class="table terminal-table">
+                            <thead>
+                                <tr>
+                                    <th>Ativo</th>
+                                    <th>Qtd.</th>
+                                    <th>Preço médio</th>
+                                    <th>Cotação</th>
+                                    <th>Resultado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="positions"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="panel">
+                    <h2 class="panel-title">EXTRATO DE OPERAÇÕES</h2>
+                    <div class="table-responsive">
+                        <table class="table terminal-table">
+                            <thead>
+                                <tr>
+                                    <th>Data/hora</th>
+                                    <th>Ativo</th>
+                                    <th>Lado</th>
+                                    <th>Qtd.</th>
+                                    <th>Preço</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <div class="modal fade" id="depositModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background:#111519">
+                <div class="modal-header">
+                    <h5 class="modal-title orange">DEPOSITAR FUNDOS FICTÍCIOS</h5><button
+                        class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body"><label class="form-label">VALOR EM REAIS</label><input id="depositAmount"
+                        class="form-control" type="number" min="1" step=".01"></div>
+                <div class="modal-footer"><button class="btn btn-terminal" id="confirmDeposit">CONFIRMAR
+                        DEPÓSITO</button></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/global.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/portfolio.js"></script>
+</body>
+
+</html>
