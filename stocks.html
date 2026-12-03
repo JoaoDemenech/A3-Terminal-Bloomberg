@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ações | Bloomberg</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+    .stock-row {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .stock-row:hover {
+      background-color: rgba(255, 153, 0, 0.08) !important;
+    }
+    .stock-row.active-stock {
+      background-color: rgba(255, 153, 0, 0.15) !important;
+      border-left: 3px solid #ff9900;
+    }
+    .market-pill.active {
+      background-color: #ff9900;
+      border-color: #ff9900;
+      color: #0b0e11;
+      font-weight: 700;
+    }
+    .market-badge {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border: 1px solid #2b353c;
+      border-radius: 2px;
+      color: #9aa5ad;
+      background: #0d1216;
+    }
+    .stock-list-scroll {
+      max-height: 470px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <main class="container-fluid main">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">EQUITIES / MARKET SCREENER</p>
+        <h1>MERCADO DE AÇÕES</h1>
+      </div>
+    </div>
+
+    <!-- Barra de Pesquisa e Filtro por Mercado -->
+    <section class="panel mb-3">
+      <div class="row g-2 align-items-center">
+        <div class="col-lg-5">
+          <form id="stockSearchForm" class="d-flex gap-2">
+            <input
+              id="stockSearchInput"
+              type="text"
+              class="form-control"
+              placeholder="Pesquisar ticker ou empresa (ex: PETR4, Apple, NVDA...)"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-terminal">BUSCAR</button>
+          </form>
+        </div>
+
+        <div class="col-lg-7">
+          <div id="marketFilters" class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <button type="button" class="btn btn-outline-terminal btn-sm market-pill active" data-market="ALL">TODOS</button>
+            <button type="button" class="btn btn-outline-terminal btn-sm market-pill" data-market="B3">BRASIL (B3)</button>
+            <button type="button" class="btn btn-outline-terminal btn-sm market-pill" data-market="NASDAQ">EUA (NASDAQ)</button>
+            <button type="button" class="btn btn-outline-terminal btn-sm market-pill" data-market="NYSE">EUA (NYSE)</button>
+            <button type="button" class="btn btn-outline-terminal btn-sm market-pill" data-market="GLOBAL">GLOBAL</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista Simplificada + Gráfico do Tempo -->
+    <div class="row g-3">
+      <div class="col-lg-5">
+        <section class="panel h-100">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="panel-title m-0">COTAÇÕES DO DIA</h2>
+            <span id="stockCount" class="small-stat">0 ativos</span>
+          </div>
+
+          <div class="table-responsive stock-list-scroll">
+            <table class="table table-dark table-sm align-middle mb-0" style="--bs-table-bg: transparent;">
+              <thead>
+                <tr class="small-stat" style="border-bottom: 1px solid var(--line);">
+                  <th>ATIVO</th>
+                  <th class="text-end">VALOR</th>
+                  <th class="text-end">VAR. HOJE</th>
+                </tr>
+              </thead>
+              <tbody id="stockListBody"></tbody>
+            </table>
+          </div>
+          <p class="small-stat mt-2 mb-0">Clique em uma ação para visualizar o gráfico histórico.</p>
+        </section>
+      </div>
+
+      <div class="col-lg-7">
+        <section class="panel h-100">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+              <div class="d-flex align-items-center gap-2">
+                <h2 id="chartTicker" class="panel-title m-0" style="font-size: 1.25rem;">PETR4</h2>
+                <span id="chartMarket" class="market-badge">BRASIL (B3)</span>
+                <span id="chartSource" class="small-stat"></span>
+              </div>
+              <div id="chartName" class="small-stat mt-1">Petrobras PN</div>
+            </div>
+
+            <div class="text-end">
+              <div id="chartPrice" class="value m-0" style="font-size: 1.4rem;">R$ 0,00</div>
+              <div id="chartChange" class="small-stat">0,00%</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom: 1px solid var(--line);">
+            <div id="rangeButtons" class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-terminal market-pill" data-range="7d">7D</button>
+              <button type="button" class="btn btn-outline-terminal market-pill active" data-range="1mo">1M</button>
+              <button type="button" class="btn btn-outline-terminal market-pill" data-range="3mo">3M</button>
+            </div>
+
+            <a id="tradeLink" href="portfolio.html?symbol=PETR4" class="btn btn-outline-terminal btn-sm">NEGOCIAR ATIVO</a>
+          </div>
+
+          <div style="position: relative; height: 340px;">
+            <canvas id="stockChart"></canvas>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/stocks.js"></script>
+</body>
+</html>
