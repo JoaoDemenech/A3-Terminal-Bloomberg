@@ -14,14 +14,12 @@ function render() {
 
   const p = getP();
   document.getElementById('positions').innerHTML = Object.entries(p).map(([s, x]) => {
-    const q = DemoData.stocks[s]?.price || x.avg;
-    const r = (q - x.avg) * x.qty;
+    const r = (x.avg) * x.qty;
     return `
       <tr>
         <td class="orange">${BLApp.safe(s)}</td>
         <td>${x.qty}</td>
         <td>${BLApp.number(x.avg)}</td>
-        <td>${BLApp.number(q)}</td>
         <td class="${r >= 0 ? 'positive' : 'negative'}">${BLApp.money(r)}</td>
       </tr>
     `;

@@ -1,4 +1,3 @@
-// Elementos comuns a todas as páginas: navegação, cabeçalho e rodapé
 (function () {
   const paginaAtual = location.pathname.split('/').pop() || 'index.html';
 
@@ -29,7 +28,10 @@
             <a href="${url}" class="${paginaAtual === url ? 'active' : ''}" title="Alt+${i + 1}">${nome}</a>
           `).join('')}
         </nav>
-        <div class="cash-pill">CAIXA: <span id="navCash">R$ 100.000,00</span></div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="cash-pill">CAIXA: <span id="navCash">R$ 100.000,00</span></div>
+          ${paginaAtual !== 'login.html' ? '<button id="logoutBtn" type="button" class="btn btn-outline-terminal btn-sm">SAIR</button>' : ''}
+        </div>
       </div>
       <div class="ticker-wrap">
         <div class="ticker-track">
@@ -53,6 +55,14 @@
     </div>
   `;
   shell.appendChild(rodape);
+
+  const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.onclick = () => {
+      sessionStorage.removeItem('blt_authenticated');
+      location.replace('login.html');
+    };
+  }
 
   const obterSaldo = () => Number(localStorage.getItem('blt_cash') || 100000);
 
